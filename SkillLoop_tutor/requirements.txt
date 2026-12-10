@@ -1,0 +1,17 @@
+PyMySQL~=1.2.3
+python-dotenv
+langgraph
+langchain-openai
+langchain==1.5.0
+PyYAML
+httpx2==2.16.0
+redis==8.1.0
+fastapi
+uvicorn[standard]
+
+PyJWT>=2.8,<3
+langchain-core
+pydantic
+python-docx
+
+langgraph-checkpoint-sqlite==3.1.2
