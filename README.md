@@ -103,7 +103,7 @@ flowchart TD
 
 各业务节点分别负责出题、提示、评分、答疑、进度分析及训练复盘，实现业务逻辑解耦与多轮学习交互。
 
-![image-20261210104823831](C:\Users\QZH\AppData\Roaming\Typora\typora-user-images\image-20261210104823831.png)
+![LangGraph 核心业务流程](./images/langgraph-flow.png)
 
 
 
