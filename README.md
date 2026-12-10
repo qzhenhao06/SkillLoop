@@ -103,47 +103,9 @@ flowchart TD
 
 各业务节点分别负责出题、提示、评分、答疑、进度分析及训练复盘，实现业务逻辑解耦与多轮学习交互。
 
-````mermaid
-```mermaid
-graph TD
-    A["START"] --> B["Intent：识别意图和槽位"]
-    B --> C["Manager：读取 intent 和 phase"]
+![image-20261210104823831](C:\Users\QZH\AppData\Roaming\Typora\typora-user-images\image-20261210104823831.png)
 
-    C -->|开始训练或下一题| D["Question：查题并更新状态"]
-    D --> E{"Question 路由"}
-    E -->|取到题目| F["等待用户回答"]
-    E -->|题库耗尽| G["Review：汇总本轮"]
-    G --> H["本轮训练结束"]
 
-    C -->|请求提示| I["Hint：逐级提示"]
-    I --> J["等待后续消息"]
-
-    C -->|提交答案| K["Evaluate：评分并保存"]
-    K --> L{"训练轮次路由"}
-    L -->|达到目标题数| M["等待用户明确继续"]
-    L -->|有效评分但未到目标| G
-    L -->|评分或保存失败| N["保留当前题目"]
-
-    C -->|知识答疑| O["Tutor：知识讲解"]
-    O --> P["答疑完成"]
-
-    C -->|进度分析| Q["Progress：统计并解读"]
-    Q --> R["进度查询完成"]
-
-    C -->|普通闲聊| S["Manager 调用 Ollama"]
-    S --> T["闲聊回复完成"]
-
-    C -->|报告或邮件及其他任务| U["API 后处理或返回"]
-
-    classDef core fill:#e0edff,stroke:#3974c6,color:#173b70;
-    classDef business fill:#e5f4e8,stroke:#48945a,color:#24552e;
-    classDef finish fill:#f3f4f6,stroke:#9ca3af,color:#374151;
-
-    class B,C core;
-    class D,G,I,K,O,Q,S business;
-    class F,H,J,M,N,P,R,T,U finish;
-```
-````
 
 ### 核心节点职责
 
